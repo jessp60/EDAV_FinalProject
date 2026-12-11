@@ -1,0 +1,17 @@
+{
+  "name": "EDAV Final Project (RStudio)",
+  "image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
+  "features": {
+    "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": { "packages": "jq" },
+    "ghcr.io/rocker-org/devcontainer-features/rstudio-server:0": { "singleUser": true },
+    "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {},
+    "ghcr.io/rocker-org/devcontainer-features/r-packages:1": {
+      "packages": "plotly,leaflet,htmlwidgets,knitr,rmarkdown"
+    }
+  },
+  "postAttachCommand": { "rstudio-start": "rserver" },
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": { "label": "RStudio", "onAutoForward": "openBrowser" }
+  }
+}
