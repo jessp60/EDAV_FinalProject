@@ -506,7 +506,8 @@ surge_plot <- ggplot(surge_rates, aes(x=boro, y=per_100k, fill=stat_murder_flg))
   facet_wrap(~year) +
   theme_minimal() +
   labs(x="Borough", y="Shootings per 100,000 residents per year", fill="Murder (Yes/No)", title="Brooklyn shooting rate and fatality spiked during the surge") +
-  scale_fill_paletteer_d("MetBrewer::Hokusai1") +
+  scale_fill_paletteer_d("MetBrewer::Hokusai1") + 
+  scale_x_discrete(labels = scales::label_wrap(8)) + 
   theme(text=element_text(family="Charter", size=15, color="black"))
 
 
