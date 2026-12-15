@@ -475,6 +475,7 @@ After analyzing general trends with NYC shooting incidents between boroughs, sea
 
 ```{r}
 #| fig-width: 20
+#| fig-height: 8
 # look at shooting deadly rates in 2020 and 2021, was it more deadly then
 pop_wide <- tribble(
   ~year, ~BRONX,  ~BROOKLYN, ~MANHATTAN, ~QUEENS,  ~`STATEN ISLAND`,
@@ -501,14 +502,16 @@ surge_rates <- full |>
   left_join(pop_yearly, by=c("year", "boro")) |>
   mutate(per_100k = n/population * 100000)
 
+
 surge_plot <- ggplot(surge_rates, aes(x=boro, y=per_100k, fill=stat_murder_flg)) +
   geom_col() +
   facet_wrap(~year) +
+  coord_flip() + 
   theme_minimal() +
   labs(x="Borough", y="Shootings per 100,000 residents per year", fill="Murder (Yes/No)", title="Brooklyn shooting rate and fatality spiked during the surge") +
   scale_fill_paletteer_d("MetBrewer::Hokusai1") + 
   scale_x_discrete(labels = scales::label_wrap(8)) + 
-  theme(text=element_text(family="Charter", size=15, color="black"))
+  theme(text=element_text(family="Charter", size=20, color="black"))
 
 
 surge_plot
