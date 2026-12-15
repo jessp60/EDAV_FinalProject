@@ -292,7 +292,7 @@ trend_monthly_plot <- ggplot(trend_monthly, aes(x = month, y = per_100k, group =
 trend_monthly_plot
 ```
 
-Although shooting rates tend to increase during summer months, the trend in 2020 stands out considerably from the usual seasonal pattern. The first few months of 2020 were relatively consistent with previous years, before rates began rising sharply in May and reached their highest monthly levels in July and August. Unlike in 2020, shooting rates in 2021 were already elevated during the earlier months of the year, suggesting that the surge was more than an unusually high summer increase. This timing coincided with the COVID-19 pandemic and the broader social disruptions that followed. A study by [Wolff et al. (2022)](https://doi.org/10.1016/j.jcrimjus.2022.101929), published in the *Journal of Criminal Justice*, found associations between COVID-19 prevalence, social-distancing restrictions, social unrest, and violence in NYC, even after accounting for seasonality and temperature. While these findings provide context for the observed increase, they do not establish a single cause for the surge.
+Although shooting rates tend to increase during summer months, the trend in 2020 stands out considerably from the usual seasonal pattern. The first few months of 2020 were relatively consistent with previous years, before rates began rising sharply in May and reached their highest monthly levels in July and August. Unlike in 2020, shooting rates in 2021 were already elevated by spring, suggesting that the surge was more than an unusually high summer increase. This timing coincided with the COVID-19 pandemic and the broader social disruptions that followed. A study by [Wolff et al. (2022)](https://doi.org/10.1016/j.jcrimjus.2022.101929), published in the *Journal of Criminal Justice*, found associations between COVID-19 prevalence, social-distancing restrictions, social unrest, and violence in NYC, even after accounting for seasonality and temperature. While these findings provide context for the observed increase, they do not establish a single cause for the surge.
 
 ## Annual shooting rates by borough
 
@@ -358,9 +358,9 @@ rate_plot <- ggplot(shooting_rate, aes(x=boro, y=per_100k, fill=stat_murder_flg)
 rate_plot
 ```
 
-As shown in @fig-shootingrate, the Bronx has the highest number of shooting incidents out of all five boroughs, averaging about 24 shooting incidents per 100,000 residents per year, followed by Brooklyn, Manhattan, Queens, then Staten Island. Initially, we expected the shooting rate to correlate with population, however @fig-popchart below shows the Bronx has the second-smallest population. Thus, such an increased incident rate is not explained by population size.
+As shown in @fig-shootingrate, the Bronx has the highest number of shooting incidents out of all five boroughs, averaging about 22 shooting incidents per 100,000 residents per year, followed by Brooklyn, Manhattan, Queens, then Staten Island. Initially, we expected the shooting rate to correlate with population, however @fig-popchart below shows the Bronx has the second-smallest population. Thus, such an increased incident rate is not explained by population size.
 
-Additionally, because the Bronx has the highest shooting rate per resident, we expect it to have the highest fatal shooting rate per resident as well. This is reflected in @fig-shootingrate, where we see that the Bronx does have the highest shooting fatality rate, however it is important to note that this does not make shootings deadlier in the Bronx. Although the overall shooting rate increased in the Bronx, the actual share of shootings that were fatal are similar across all five boroughs. 
+Additionally, because the Bronx has the highest shooting rate per resident, we expect it to have the highest fatal shooting rate per resident as well. This is reflected in @fig-shootingrate, where we see that the Bronx does have the highest shooting fatality rate, however it is important to note that this does not make shootings deadlier in the Bronx. Although the overall shooting rate is higher in the Bronx, the share of shootings that were fatal is similar across all five boroughs.
 
 ```{r}
 #| label: fig-popchart
@@ -376,9 +376,9 @@ pop_plot
 
 ```
 
-In general, neighborhoods in the Bronx experience higher rates of poverty, unemployment, and racial segregation than the city as a whole. In 2024, the poverty rate in the Bronx was 28.8%, compared to 18% citywide, and its median household income was about 43% below the city average([NYU Furman Center](https://furmancenter.org/neighborhoods/view/bronx)). 
+In general, neighborhoods in the Bronx experience higher rates of poverty, unemployment, and racial segregation than the city as a whole. In 2024, the poverty rate in the Bronx was 28.8%, compared to 18% citywide, and its median household income was about 43% below the city average([NYU Furman Center](https://furmancenter.org/neighborhoods/view/bronx)).
 
-The high shooting rate in @fig-shootingrate is also consistent with figures from the [Office of the Bronx District Attorney](https://www.bronxda.nyc.gov/html/statistics/fact-sheets.shtml), which reported that "the Bronx represents 17% of New York City's population (2010 US Census), but it accounted for approximately 20% of the City’s violent crime". Historically, gun violence has been associated with concentrated poverty ([JHU](https://publichealth.jhu.edu/center-for-gun-violence-solutions/issues/community-gun-violence)) and economic disadvantage, and the high shooting rate in the Bronx is consistent with this pattern since it is the poorest out of the five boroughs ([CUNY](https://academicworks.cuny.edu/msi_pubs/9/)). 
+The high shooting rate in @fig-shootingrate is also consistent with figures from the [Office of the Bronx District Attorney](https://www.bronxda.nyc.gov/html/statistics/fact-sheets.shtml), which reported that "the Bronx represents 17% of New York City's population (2010 US Census), but it accounted for approximately 20% of the City’s violent crime". Historically, gun violence has been associated with concentrated poverty ([JHU](https://publichealth.jhu.edu/center-for-gun-violence-solutions/issues/community-gun-violence)) and economic disadvantage, and the high shooting rate in the Bronx is consistent with this pattern since it is the poorest out of the five boroughs ([CUNY](https://academicworks.cuny.edu/msi_pubs/9/)).
 
 ```{r}
 #| label: tod-fatal-lines
@@ -457,13 +457,13 @@ hour_compare(tod_plus, outcome, "Time of day cannot predict fatality of shooting
     theme(text=element_text(family="Charter", size=12, color="black"))
 ```
 
-Comparing when fatal and non-fatal shootings occur over the course of a day shows a similar pattern between fatal and non-fatal shootings. Both climb throughout the day, peak at night, and fall off after midnight. Although there is a jump between 9PM and 10PM in fatal shootings, we must account for the number of fatal shootings that occur, which is smaller than non-fatal shootings and could exaggerate small differences in the data. 
+Comparing when fatal and non-fatal shootings occur over the course of a day shows a similar pattern between fatal and non-fatal shootings. Both climb throughout the day, peak at night, and fall off after midnight. Although there is a jump between 9PM and 10PM in fatal shootings, we must account for the number of fatal shootings that occur, which is smaller than non-fatal shootings and could exaggerate small differences in the data.
 
 Ultimately, we find that from this data, the time of day is not a strong predictor of whether a shooting will be fatal or not, since both fatal and non-fatal shootings follow roughly the same pattern. Just as with boroughs, the number of shooting deaths is driven mainly by how many shootings occur rather than some shootings being deadlier than others.
 
 ## Diving into the Surge
 
-One of the main question we wanted to answer was an explanation for such a drastic increase in shooting incidents starting in May 2020. Since 2020 was also the peak of the COVID-19 pandemic that forced many to stay indoors and keep to themselves, the spike seemed surprising at first. However, diving deeper into events that were happening at the time, we noted that the start of the spike coincided strongly with the resurgence of the Black Lives Matter protests in 2020 following the killing of George Floyd by a Minneapolis police officer. Although this incident took place in Minnesota, protests against police violence spread nationwide, including in New York, in late May and June 2020. Some argue that distrust in police contributed to this rising violence, however researchers are torn about the extent to which it had an effect ([PolitiFact](https://politifact.com/article/2021/jul/14/murders-spiked-2020-why/)).
+One of the main questions we wanted to answer was an explanation for such a drastic increase in shooting incidents starting in May 2020. Since 2020 was also the peak of the COVID-19 pandemic that forced many to stay indoors and keep to themselves, the spike seemed surprising at first. However, diving deeper into events that were happening at the time, we noted that the start of the spike coincided strongly with the resurgence of the Black Lives Matter protests in 2020 following the killing of George Floyd by a Minneapolis police officer. Although this incident took place in Minnesota, protests against police violence spread nationwide, including in New York, in late May and June 2020. Some argue that distrust in police contributed to this rising violence, however researchers are torn about the extent to which it had an effect ([PolitiFact](https://politifact.com/article/2021/jul/14/murders-spiked-2020-why/)).
 
 Moreover, the COVID-19 lockdown led to job cuts and school closures nationwide, limiting community programs and outreach to individuals most at risk of violence ([CBS News](https://www.cbsnews.com/news/perfect-storm-drove-historic-surge-in-2020-homicides-report-says)). This is especially significant for the Bronx community, where the unemployment rate peaked at nearly 25% in May 2020 (and was the highest of any borough) ([NY State Comptroller](https://www.osc.ny.gov/reports/osdc/recent-trends-and-impact-covid-19-bronx)).
 
@@ -533,7 +533,7 @@ hour_facet(tod, period, "NYC shooting incidents by hour, before, during and afte
 
 Overall, there is not much difference between the different time periods, and we find that shootings tend to happen mostly at night before, during, and after the surge. We did note however, that over time, shootings have shifted to earlier times in the day, while shootings at night decreased after the surge.
 
-The difference seems minimal, but to ensure that the change is statistically significant, we performed a chi-squared test to confirm. All results were statistically significant with p-values of around 2.4x10^-15 for after dark change and 3.4x10^-10 for hourly change.
+The difference seems minimal, but to ensure that the change is statistically significant, we performed a chi-squared test to confirm. All results were statistically significant with p-values of around 2.4x10\^-15 for after dark change and 3.4x10\^-10 for hourly change.
 
 ```{r}
 #| results: hide
@@ -550,7 +550,7 @@ prop.test(night$x, night$n)
 
 Since the shift began during the surge and continued after, it does not seem to be a temporary effect of the pandemic. We propose that it could be explained by an overall change in routine after the major work-from-home shift that began during the pandemic.
 
-Lastly, we wanted to see if the surge had an effect on the victim of shooting incidents. To do this, we created a heatmap of race of age of shooting victims from the time period around and during the surge.
+Lastly, we wanted to see if the surge had an effect on the victim of shooting incidents. To do this, we created a heatmap of race and age of shooting victims from the time period around and during the surge.
 
 ```{r}
 #| fig-width: 15
@@ -577,7 +577,7 @@ ggplot(victim_heatmap, aes(victim_age_group, victim_race, fill = share)) +
   theme(text=element_text(family="Charter", size=15, color="black"))
 ```
 
-In general, we find that Black victims aged 25-44 make up the largest share of shooting victims, and Black victims aged 18-44 together make up about half of all shooting victims. While we were looking to see if the surge had an effect on this distribution, we did not find that it altered the race or age group of the victims overall. Rather, the age and race groups that were already most affected during the pandemic were more impacted during the surge. The number of victims in these groups roughly doubled. 
+In general, we find that Black victims aged 25-44 make up the largest share of shooting victims, and Black victims aged 18-44 together make up about half of all shooting victims. While we were looking to see if the surge had an effect on this distribution, we did not find that it altered the race or age group of the victims overall. Rather, the age and race groups that were already most affected during the pandemic were more impacted during the surge. Because total shootings nearly doubled while these groups' shares stayed about the same, the number of victims in these groups rose sharply too.
 
 Nevertheless, another detail noticed was a smaller share of young Black victims aged 18 to 24, which was a decrease from not only the surge, but also before it occurred. From this data, we cannot determine the cause for this change, but it could possibly be due to many violence prevention programs focusing on young adults or a shift towards younger victims.
 
@@ -610,7 +610,7 @@ ggplot(monthly, aes(mon, avg, color = era, group = era)) +
   report_theme
 ```
 
-Summer months (June through August) are the peak for shootings both before and after the surge, and winter months (December through February) are the lowest. The seasonal pattern has held even as the overall level changed.
+Summer months (June through August) are the peak for shootings both before and after the surge, and winter months (December through February) are the lowest. The seasonal pattern has held, and monthly shooting levels have returned to about where they were before the surge.
 
 ## Time of day and day of week
 
@@ -671,7 +671,7 @@ ggplot(boro_rates, aes(rate, fct_reorder(boro, rate, .fun = max))) +
   report_theme
 ```
 
-Adjusting for population, 3 of the 5 boroughs (Brooklyn, Staten Island, and Queens) had a lower shooting rate after the surge than before it. The Bronx went the other way: it had the highest recent rate, about 22 incidents per 100,000 residents a year, up from about 16 before the surge, the largest change of any borough. Staten Island had the lowest rate, falling from about 6 to 4 per 100,000. Queens changed the least.
+Adjusting for population, 3 of the 5 boroughs (Brooklyn, Staten Island, and Queens) had a lower shooting rate after the surge than before it. The Bronx and Manhattan went the other way. The Bronx had the highest recent rate, about 22 incidents per 100,000 residents a year, up from about 16 before the surge, the largest change of any borough. Staten Island had the lowest rate, falling from about 6 to 4 per 100,000. Queens changed the least.
 
 ```{r}
 #| label: fig-loc-type
@@ -692,8 +692,6 @@ ggplot(loc_counts, aes(n, fct_reorder(loc_type, n))) +
             hjust = -0.1, family = "Charter", size = 4) +
   scale_x_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.15))) +
   labs(title = "Most shootings happen on the street",
-       subtitle = paste0("Shooting incidents by location type, 2023-2025. Percentages are of the ",
-                         round(loc_coverage), "% of incidents with a recorded location type."),
        x = "Shooting incidents, 2023-2025", y = NULL) +
   report_theme +
   theme(panel.grid.major.y = element_blank())
@@ -779,6 +777,7 @@ The offender fields are also often missing, because an offender's age, sex, and 
 #| fig-height: 6
 gg_miss_fct(missing_incidents, fct = year) +
   scale_fill_viridis_c(option = "rocket", direction = -1, name = "% missing") +
+  scale_x_continuous(breaks = 2016:2025) +
   labs(title = "Missing values by year",
        subtitle = "Darker cells mean a larger share of that year's incidents are missing the field",
        x = "Year", y = NULL) +
@@ -786,7 +785,7 @@ gg_miss_fct(missing_incidents, fct = year) +
   theme(legend.position = "right")
 ```
 
-Missing values are not spread evenly over time. After 2020, fewer offender values are missing.
+Missing values are not spread evenly over time. Offender details were missing most often in 2020 and 2021, and less often from 2022 on.
 
 ```{r}
 #| label: fig-miss-boro
@@ -806,7 +805,7 @@ There is some variation across boroughs in missing data. Brooklyn incidents are 
 
 # Conclusion
 
-**Findings.** The pandemic-era rise and fall showed up in NYC's shooting data. Shootings jumped in 2020 and peaked in 2021, with 1,562 incidents. Although shootings dropped after this surge, the recovery was not even. The Bronx's shooting rate is still higher than it was before 2020, while Brooklyn, Queens, and Staten Island are lower. Today, shooting risk is concentrated in predictable times and places. Shootings still peak in summer, most happen between 8 PM and 6 AM, weekend nights are the riskiest hours of the week, and most recorded shootings happen on the street.
+**Findings.** The pandemic-era rise and fall showed up in NYC's shooting data. Shootings jumped in 2020 and peaked in 2021, with 1,562 incidents. Although shootings dropped after this surge, the recovery was not even. The Bronx's and Manhattan's shooting rate is still higher than it was before 2020, on average, while Brooklyn, Queens, and Staten Island are lower. Today, shooting risk is concentrated in predictable times and places. Shootings still peak in summer, most happen between 8 PM and 6 AM, weekend nights are the riskiest hours of the week, and most recorded shootings happen on the street.
 
 **Limitations.** This data only includes shootings recorded by the NYPD. Borough rates rely on yearly population estimates, and the location type counts are not adjusted for population or for how much time people spend in each kind of place.
 
