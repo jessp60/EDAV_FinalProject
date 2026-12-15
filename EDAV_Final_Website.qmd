@@ -1,7 +1,7 @@
 ---
 title: "NYC Shootings Pre and Post Pandemic"
 subtitle: "EDAV, Fall 2026"
-author: "Mualla Dalgin, Becca Goldrup, and Jessica Pinto"
+author: "Mualla Dalgin (gmd2173), Rebecca Goldrup (rpg2129), Jessica Pinto (jp4908)"
 format:
   html:
     theme: flatly
