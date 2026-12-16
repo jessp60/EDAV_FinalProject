@@ -330,6 +330,7 @@ Although shooting rates increased across all five boroughs during the surge, som
 
 ```{r}
 #| label: fig-shootingrate
+#| fig-cap: Fatal and non-fatal shootings for each borough, 2016-2025
 
 full <- shootings |> 
   left_join(victims, by="incident_key", suffix = c("", "_vic"), relationship="one-to-many") |> 
@@ -364,7 +365,7 @@ Additionally, because the Bronx has the highest shooting rate per resident, we e
 
 ```{r}
 #| label: fig-popchart
-#| fig-cap: "Population by Borough"
+#| fig-cap: "Population by Borough, 2016-2025"
 
 pop_plot <- ggplot(population, aes(x=population, y=reorder(boro, population))) +
   geom_col(fill="#6A1F56") + 
@@ -381,7 +382,8 @@ In general, neighborhoods in the Bronx experience higher rates of poverty, unemp
 The high shooting rate in @fig-shootingrate is also consistent with figures from the [Office of the Bronx District Attorney](https://www.bronxda.nyc.gov/html/statistics/fact-sheets.shtml), which reported that "the Bronx represents 17% of New York City's population (2010 US Census), but it accounted for approximately 20% of the City’s violent crime". Historically, gun violence has been associated with concentrated poverty ([JHU](https://publichealth.jhu.edu/center-for-gun-violence-solutions/issues/community-gun-violence)) and economic disadvantage, and the high shooting rate in the Bronx is consistent with this pattern since it is the poorest out of the five boroughs ([CUNY](https://academicworks.cuny.edu/msi_pubs/9/)). 
 
 ```{r}
-#| label: tod-fatal-lines
+#| label: fig-tod-fatal-lines
+#| fig-cap: Shooting incidents by time of day, 2016-2025
 #| fig-width: 9
 #| fig-height: 5
 
@@ -474,8 +476,10 @@ We find that the timing of our data is consistent with these events. Shootings w
 After analyzing general trends with NYC shooting incidents between boroughs, seasons, and locations, we want to dive deeper into the spike that we noticed in @fig-plot1. Our goal is to determine how this spike affected the shooting fatality rate, the time of shooting incident, and even the type of victim that was attacked.
 
 ```{r}
+#| label: fig-1
 #| fig-width: 20
 #| fig-height: 8
+#| fig-cap: Fatal and non-fatal shooting rate by borough, before, during and after the surge
 # look at shooting deadly rates in 2020 and 2021, was it more deadly then
 pop_wide <- tribble(
   ~year, ~BRONX,  ~BROOKLYN, ~MANHATTAN, ~QUEENS,  ~`STATEN ISLAND`,
@@ -524,7 +528,8 @@ The Bronx's higher poverty and sharper rise in unemployment during the pandemic 
 In addition to the shooting fatality rate, we also looked to see if there was a change in the time of day when shooting incidents took place during the surge.
 
 ```{r}
-#| label: tod-by-period
+#| label: fig-tod-by-period
+#| fig-cap: Shooting incidents per hour, before, during and after the surge
 #| fig-width: 11
 #| fig-height: 4.5
 hour_facet(tod, period, "NYC shooting incidents by hour, before, during and after the COVID spike") + 
@@ -559,6 +564,8 @@ Lastly, we wanted to see if the surge had an effect on the victim of shooting in
 ```{r}
 #| fig-width: 15
 #| fig-height: 8
+#| label: fig-2
+#| fig-cap: Heatmap of age and race group of victims in NYC shooting incidents
 
 # Victims before, during and after the 2020 surge (was it mostly a specific race or gender)
 victim_heatmap <- full |>
